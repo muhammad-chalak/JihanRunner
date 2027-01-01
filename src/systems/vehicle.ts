@@ -29,7 +29,7 @@ export class Vehicle{
  if(brake||input.handbrake){const b=Math.min(Math.abs(longitudinal)*this.config.mass*1.6,this.config.brakeForce*(input.handbrake ? .55 : 1)/4);this.body.applyImpulseAtPoint({x:-wheelForward.x*Math.sign(longitudinal)*b*dt,y:0,z:-wheelForward.z*Math.sign(longitudinal)*b*dt},point,true);}
  spin+=Math.abs(longitudinal);w.compression=compression;
  }else w.compression=0;
- w.mesh.position.y=-.12-w.compression*.45;w.mesh.rotation.x+=spin*dt/(w.radius*4);w.mesh.rotation.y=w.steer?w.steerAngle:0;
+ w.mesh.position.y=-.12-w.compression*.45;w.mesh.rotation.x+=spin*dt/(w.radius*4);w.mesh.rotation.y=w.steer?this.steerAngle:0;
  }
  const max=this.config.maxSpeed*(lowRange ? .48 : 1);if(this.speed>max)this.body.setLinvel({x:vel.x*.985,y:vel.y,z:vel.z*.985},true);
  const angular=this.body.angvel();this.body.setAngvel({x:angular.x,y:angular.y+input.steer*.08*Math.min(1,Math.abs(this.speed)/12),z:angular.z},true);
