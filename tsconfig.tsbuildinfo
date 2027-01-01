@@ -1,0 +1,1 @@
+{"root":["./src/main.ts","./src/config/vehicles.ts","./src/systems/camera.ts","./src/systems/graphics.ts","./src/systems/input.ts","./src/systems/terrain.ts","./src/systems/vehicle.ts"],"errors":true,"version":"5.8.3"}
