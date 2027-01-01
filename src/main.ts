@@ -18,6 +18,7 @@ const scene=new THREE.Scene();scene.background=new THREE.Color("#a8b7b9");scene.
 const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,700);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;game.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight("#e5eff0","#43523e",2));const sun=new THREE.DirectionalLight("#fff0d7",3);sun.position.set(-70,110,35);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-120;sun.shadow.camera.right=120;sun.shadow.camera.top=120;sun.shadow.camera.bottom=-120;scene.add(sun);
+async function boot(){
 try {
  await RAPIER.init();
 } catch (error) {
@@ -37,3 +38,6 @@ document.querySelectorAll<HTMLButtonElement>("[data-key]").forEach(b=>{const key
 window.addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 function loop(now:number){requestAnimationFrame(loop);const dt=Math.min((now-last)/1000,.04);last=now;if(running&&!paused){input.update();world.timestep=1/60;world.step();vehicle.update(dt,input.state,input.state.lowRange);cameraRig.update(vehicle.body,input.state.camera,dt);$("speed").textContent=Math.abs(vehicle.speed).toFixed(0);$("gear").textContent=input.state.lowRange?"L1":"H1";$("rpm").textContent=vehicle.rpm.toFixed(0);const p=vehicle.body.translation();const surface=terrain.surfaceAt(p.x,p.z);$("surface").textContent=`SURFACE · ${surface.toUpperCase()}`;}renderer.render(scene,camera);}
 requestAnimationFrame(loop);
+}
+
+void boot();
